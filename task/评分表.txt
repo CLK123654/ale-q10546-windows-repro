@@ -27,7 +27,7 @@
 3. 近期曝光去重
 分值：15分
 优先级：高权重项
-所属层级：L6规则推导与时间窗口层
+所属层级：L6领域计算与专业规则层
 标准答案：只聚合观察时点之前且处于去重窗口内、能够关联候选的曝光，并记录最近曝光时刻、重复次数和去重原因。
 关键字段：user_id、item_id、candidate_id、last_exposed_at_utc、duplicate_exposure_count、dedupe_reason
 容差：等价日期表达式可以不同，窗口端点语义必须一致。
@@ -39,7 +39,7 @@
 4. 候选资格与冷启动配额
 分值：18分
 优先级：高权重项
-所属层级：L7状态与约束推导层
+所属层级：L6领域计算与专业规则层
 标准答案：禁用、低于最低分和近期曝光候选不进入选择；配额未满足时只选冷启动候选，满足后再开放其余合格候选。
 关键字段：policy_allowed、base_score、is_cold_start、segment、cold_start_required、cold_start_selected、selection_reason
 容差：资格集合与配额状态的中间结构可以不同。
@@ -51,7 +51,7 @@
 5. 多样性与稳定排序
 分值：18分
 优先级：高权重项
-所属层级：L7状态与约束推导层
+所属层级：L6领域计算与专业规则层
 标准答案：同一用户的候选和创作者不重复，类目数量不超过规则上限；合法候选依次按base_score降序和candidate_id升序选择。
 关键字段：user_id、rank、candidate_id、creator_id、category、base_score、max_category_count、max_creator_count
 容差：递归状态可使用JSON数组、临时关系或其他无碰撞表示。
@@ -75,7 +75,7 @@
 7. 数据库完整性
 分值：8分
 优先级：普通项
-所属层级：L4数据结构与约束层
+所属层级：L4数据清洗与质量控制层
 标准答案：输出数据库保留声明的源表与派生表，主键、唯一约束和外键关系可用，数据库完整性检查无错误。
 关键字段：users、candidates、exposure_log、deduped_exposures、ranked_slate、quota_allocation、integrity_check、foreign_key_check
 容差：可以增加不改变业务结果的稳定辅助索引。
