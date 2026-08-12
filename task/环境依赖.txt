@@ -1,0 +1,9 @@
+操作系统： Windows11、macOS或主流64位Linux。
+
+主软件： 支持ATTACH、JSON1、readfile、递归CTE、PRAGMA和命令行导出的SQLite3.40或更高版本。
+代码执行依赖： 支持ES模块的Node.js长期支持版本、npm、PowerShell或系统终端，以及CSV和JSON查看工具。
+CPU与内存： 适合当前推荐快照规模的通用多核CPU与常规内存。
+GPU： 无专门要求。
+磁盘： 容纳输入数据库、规则文件、完成SQL、输出数据库和三份CSV。
+网络： 软件准备阶段可访问官方软件源，数据处理阶段可离线执行。
+超时： 数据库重建和报告导出采用有限超时。

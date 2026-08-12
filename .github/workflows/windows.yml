@@ -1,0 +1,36 @@
+name: Windows2025SQLite
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: InstallSQLite
+        shell: pwsh
+        run: |
+          $archive=Join-Path $env:RUNNER_TEMP sqlite-tools.zip
+          $target=Join-Path $env:RUNNER_TEMP sqlite-tools
+          Invoke-WebRequest https://sqlite.org/2026/sqlite-tools-win-x64-3510200.zip -OutFile $archive
+          Expand-Archive $archive -DestinationPath $target
+          $sqlite=(Get-ChildItem $target -Recurse -Filter sqlite3.exe | Select-Object -First 1).FullName
+          if(-not $sqlite){throw 'sqlite3.exe not found'}
+          "SQLITE_BIN=$sqlite" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: RunWindowsCheck
+        shell: pwsh
+        run: npm run verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q10546-windows-evidence
+          path: evidence/windows-verification.json
+          if-no-files-found: error
+          retention-days: 1

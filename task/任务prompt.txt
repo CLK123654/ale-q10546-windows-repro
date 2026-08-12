@@ -1,0 +1,9 @@
+你是推荐数据工程师，负责整理本次内容流量策略调整所需的离线推荐位。策略团队要核对近期曝光是否被正确排除，内容运营还要确认冷启动配额、类目上限和创作者上限在最终顺序中同时生效。
+
+输入数据包包含recommendation.db推荐快照、ranking_policy.json排序与曝光规则、quota_policy.json分群配额、diversity_policy.json多样性上限，以及starter/rebuild_ranked_slate.sql起始脚本。请完成SQL并保存为output/sql/rebuild_ranked_slate.sql。
+
+使用SQLite只读附加recommendation.db，把users、candidates和exposure_log复制到output/recommendation_repaired.db。按ranking_policy.json中的观察时点与去重窗口聚合近期曝光，排除禁用、低于最低分和近期已经曝光的候选。
+
+为每位用户逐轮选择推荐内容。冷启动入选数未达到quota_policy.json对应分群的配额时，只从冷启动候选中选择；达到配额后，再从全部合格候选中选择。每轮都要排除已经入选的候选和创作者，并遵守diversity_policy.json中的类目上限。合法候选按base_score降序、candidate_id升序裁决。
+
+交付output/recommendation_repaired.db、output/sql/rebuild_ranked_slate.sql，以及output/reports下的ranked_slate.csv、deduped_exposures.csv和quota_allocation.csv。三份CSV必须直接查询最终数据库生成，供策略团队和内容运营继续评审。在input_data目录运行npm run process。
